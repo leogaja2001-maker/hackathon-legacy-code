@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Banking Portal</title>
+    <!-- Add your CSS styles here -->
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /*... CSS styles... */ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Add your CSS styles here */ 
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            text-align: center;
+        }
+        
+        form {
+            margin-top: 20px;
+        }
+     </style>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div th:class="container">
+        <h2>Create Account</h2>
+        
+        <div th:if="${#strings.isEmpty(error)} == false" th:class="error">
+            <span th:text="${error}"></span>
+        </div>
+        
+        <form th:action="@{/register}" th:method="post">
+            <div th:class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required th:field="*{username}">
+            </div>
+            
+            <div th:class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required th:field="*{password}">
+            </div>
+            
+            <div th:class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required th:field="*{email}">
+            </div>
+            
+            <div th:class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" th:field="*{fullName}">
+            </div>
+            
+            <button type="submit">Register</button>
+        </form>
+        
+        <div th:class="link">
+            Already have an account? <a href="#" th:href="@{/login}">Login here</a>
+        </div>
+    </div>
+</body>
+</html>
